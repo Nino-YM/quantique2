@@ -1,7 +1,5 @@
 qiskit
 qiskit-aer
 music21
-pillow
-numpy
 matplotlib
 python-docx

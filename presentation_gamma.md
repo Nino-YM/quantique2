@@ -1,98 +1,79 @@
 Générateur de musique quantique
-Mini-projet créatif quantique — Famille Musique
-Qiskit · music21 · Python | Édition 2025-2026
+TP Initiation à l'informatique quantique — Sujet 9
 
 ---
 
-Le contexte du TP
+Le principe du TP
 
-- Rendre tangibles les notions du cours — **superposition, mesure, intrication, portes quantiques** — à travers une réalisation créative
-- 3 familles au choix : Jeu vidéo, Création 2D/3D, **Musique**
-- Socle commun imposé : `quantum_core.py` (Qiskit + AerSimulator)
-- Rendu attendu : code commenté, livrable créatif, note de synthèse
-
----
-
-Notre sujet : fusionner 3 approches en une pièce
-
-- Sujet 9 — **Générateur de mélodie** quantique (+ nappes d'accords)
-- Sujet 10 — **Boîte à rythmes** quantique
-- Sujet 11 — **Mutation** quantique de mélodie
-- Bonus — **Duo de voix intriquées**
-- Une seule pièce en 4 mouvements : Intro → Thème → Variation → Coda intriquée (~19 s, 100 BPM)
+- Rendre concrètes les notions du cours (superposition, mesure, intrication) à travers une réalisation créative
+- Un socle commun fourni : quantum_core.py (Qiskit + AerSimulator)
+- Notre choix : sujet 9, Générateur de musique quantique
 
 ---
 
-Concept 1 — Superposition + mesure
+L'idée du sujet
 
-- Un registre de qubits est mis en superposition uniforme (porte **H**)
-- La mesure fait s'effondrer l'état vers UNE valeur classique
-- Utilisé pour : choisir une note dans la gamme, un accord, une direction de mutation
-- Tant que la mesure n'a pas eu lieu, aucun de ces choix n'existe encore
-
----
-
-Concept 2 — Rotation paramétrée RY
-
-- theta = 2·arcsin(√densité) réglé sur 1 qubit
-- P(mesurer 1) = densité → probabilité continue encodée dans l'amplitude
-- Pilote la **densité rythmique** : proche de 0 → peu de frappes, proche de 1 → motif dense
-- Trois registres indépendants pour kick / snare / hi-hat
+- Une mélodie n'est plus écrite note par note : elle sort de la mesure d'un circuit quantique
+- Trois mécanismes du cours, trois usages musicaux :
+  mesure → note, superposition → nappe d'accords, intrication → seconde voix
 
 ---
 
-Concept 3 — Intrication (état de Bell)
+Mesure → note
 
-- 2 qubits : porte **H** puis **CX** → état de Bell
-- Mesure toujours corrélée : jamais indépendante
-- Appliqué à 2 voix mélodiques : un bit partagé fixe le même registre grave/aigu pour les deux voix
-- Les voix restent différentes note à note, mais toujours "dans le même monde harmonique"
-
----
-
-Architecture du code
-
-- `quantum_core.py` — socle commun fourni (quantum_sample / quantum_bits)
-- `rythme.py`, `melodie.py`, `mutation.py`, `intrication.py` — un module par concept
-- `synth.py` — synthétiseur audio 100% Python (numpy + wave), sans DAW ni soundfont
-- `main.py` — un seul tirage quantique → export MIDI + WAV + figure + table
-- `generer_note.py` — génère automatiquement la note de synthèse (.docx)
+- 3 qubits, porte H, puis mesure
+- 8 résultats possibles, tous équiprobables (000 à 111)
+- Chaque résultat pointe vers un degré de la gamme de Do majeur
+- Avant la mesure, aucune note n'est encore choisie
 
 ---
 
-Table de correspondance (extrait)
+Superposition → nappe
 
-| Module | Mesure quantique | Élément musical |
+- Même principe sur 2 qubits (4 résultats)
+- Le résultat choisit un accord (I, IV, V, vi) tenu en fond sous la mélodie
+- L'accord reste indéterminé jusqu'à la mesure, comme la note
+
+---
+
+Intrication → deuxième voix
+
+- 2 qubits en état de Bell (H puis CX)
+- La mesure ne donne jamais '01' ou '10', seulement '00' ou '11'
+- On s'en sert pour décider si la voix 2 double la mélodie à l'unisson ou à la tierce
+- Ce choix vient du même tirage que la voix 1, pas d'un tirage séparé
+
+---
+
+Le code
+
+- quantum_core.py : socle fourni, inchangé
+- melodie.py : les fonctions ci-dessus, puis l'assemblage en partition music21
+- Export direct en MIDI (melodie_quantique.mid), 4 pistes : nappe, mélodie, voix 1, voix 2
+- Le MIDI est ensuite importé dans un DAW pour l'arrangement, comme suggéré par l'énoncé
+
+---
+
+Table de correspondance
+
+| Circuit | Résultat | Élément musical |
 |---|---|---|
-| rythme.py | P(1) = densité | frappe (1) / silence (0) |
-| melodie.py (3×H) | entier 0-7 | indice de note (gamme Do majeur) |
-| melodie.py (2×H) | entier 0-3 | accord {I, IV, V, vi} tenu en nappe |
-| mutation.py (2×H) | 4 issues | garder / monter / descendre / remplacer |
-| intrication.py (Bell) | bit corrélé | registre grave/aigu commun aux 2 voix |
+| 3 qubits, H, mesure | entier 0-7 | degré de la gamme |
+| 2 qubits, H, mesure | entier 0-3 | accord tenu (I/IV/V/vi) |
+| 2 qubits, H+CX, mesure | '00' ou '11' | voix 2 : unisson ou tierce |
 
 ---
 
-Résultats
+Ce qu'on obtient
 
-- Grille rythmique quantique (kick/snare/hi-hat) audible et visible pas à pas
-- Mélodie originale vs. mutation quantique : variations reconnaissables mais différentes
-- Duo intriqué : les 2 voix restent toujours dans le même registre — corrélation vérifiée sur les données produites
-- Livrables : `melodie_quantique.mid` (multi-pistes) + `rendu_quantique.wav` (écoutable directement) + figure récapitulative
-
----
-
-Démonstration
-
-- 🎧 Écoute du rendu audio (`rendu_quantique.wav`)
-- 📊 Figure : grille rythmique / mélodie vs mutation / corrélation des voix
-- 🎹 Fichier MIDI ouvrable dans un DAW pour arrangement
-- Chaque exécution de `main.py` = un tirage quantique différent = une pièce différente
+- Une mélodie de 16 notes sur une nappe de 4 accords
+- Une coda où deux voix jouent ensemble, toujours dans la même relation harmonique
+- Un exemple de tirage, une mélodie différente à chaque exécution du script
 
 ---
 
-Conclusion
+Limites et ce qu'on ferait différemment
 
-- Trois manifestations concrètes de la mécanique quantique traduites en décisions musicales audibles
-- Limites : synthé audio simplifié, tonalité et tempo fixes
-- Pistes : qubit pilotant la tonalité/tempo, corrélation intriquée plus fine
-- Que vos qubits s'effondrent dans le bon sens 🎶
+- Gamme et tempo fixes, tirage uniforme : la mélodie peut sonner un peu erratique
+- Un mapping non uniforme (favoriser les degrés proches de la tonique) serait plus musical
+- On a gardé un circuit volontairement simple, comme demandé par la fiche
