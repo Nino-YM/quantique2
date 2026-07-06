@@ -21,10 +21,10 @@ L'idée du sujet
 
 Mesure → note
 
-- 3 qubits, porte H, puis mesure
-- 8 résultats possibles, tous équiprobables (000 à 111)
-- Chaque résultat pointe vers un degré de la gamme de Do majeur
-- Avant la mesure, aucune note n'est encore choisie
+- 3 qubits, porte H, puis mesure — 8 résultats équiprobables (000 à 111)
+- Premier essai : chaque résultat = un degré de la gamme, tiré indépendamment à chaque note → ça sautait dans tous les sens
+- Version retenue : chaque résultat = un pas (-2 à +2), plusieurs résultats pointent vers un petit pas
+- La mélodie avance donc degré par degré, avec parfois un saut de tierce, et se referme sur la tonique
 
 ---
 
@@ -58,7 +58,7 @@ Table de correspondance
 
 | Circuit | Résultat | Élément musical |
 |---|---|---|
-| 3 qubits, H, mesure | entier 0-7 | degré de la gamme |
+| 3 qubits, H, mesure | 8 issues, mappées sur un pas (-2..+2) | avance de la mélodie sur la gamme |
 | 2 qubits, H, mesure | entier 0-3 | accord tenu (I/IV/V/vi) |
 | 2 qubits, H+CX, mesure | '00' ou '11' | voix 2 : unisson ou tierce |
 
@@ -74,6 +74,6 @@ Ce qu'on obtient
 
 Limites et ce qu'on ferait différemment
 
-- Gamme et tempo fixes, tirage uniforme : la mélodie peut sonner un peu erratique
-- Un mapping non uniforme (favoriser les degrés proches de la tonique) serait plus musical
+- Gamme, tempo et grille d'accords fixes
+- La mélodie ne tient pas compte de l'accord joué en dessous : certaines notes tombent hors accord
 - On a gardé un circuit volontairement simple, comme demandé par la fiche
